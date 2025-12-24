@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3e5f5; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #6a1b9a, #8e24aa); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #e1bee7; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ce93d8; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #6a1b9a; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #f3e5f5; border-color: #6a1b9a; }
+        #submit-btn { width: 100%; padding: 15px; background: #6a1b9a; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #6a1b9a; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: గణితం (Mathematics)</h1>
+        <p>Part 1: సంఖ్యా వ్యవస్థ - భాజనీయత సూత్రాలు | Number System</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #4a148c; font-size: 1.2rem;">Time: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #6a1b9a;">Maths Part 1 పూర్తయింది!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">మళ్ళీ ప్రయత్నించండి</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "అత్యంత చిన్న ప్రధాన సంఖ్య (Prime Number) ఏది?", options: ["0", "1", "2", "3"], correct: 2 },
+        { q: "4567 సంఖ్యలో '5' యొక్క స్థాన విలువ (Place Value) ఎంత?", options: ["5", "50", "500", "5000"], correct: 2 },
+        { q: "రెండు అంకెల అతిపెద్ద సంఖ్య ఏది?", options: ["10", "90", "99", "100"], correct: 2 },
+        { q: "ఒక సంఖ్యను '2' తో నిశ్శేషంగా భాగించాలంటే, దాని ఒకట్ల స్థానంలో ఏ అంకె ఉండాలి?", options: ["1, 3, 5", "0, 2, 4, 6, 8", "కేవలం 0", "ఏ అంకై నా ఉండవచ్చు"], correct: 1 },
+        { q: "క్రింది వాటిలో '3' తో భాగించబడే సంఖ్య ఏది?", options: ["123", "124", "125", "127"], correct: 0 },
+        { q: "12 మరియు 18 ల కా.సా.గు (LCM) ఎంత?", options: ["6", "24", "36", "72"], correct: 2 },
+        { q: "15 మరియు 20 ల గ.సా.భా (HCF) ఎంత?", options: ["1", "5", "10", "60"], correct: 1 },
+        { q: "మొదటి 5 సహజ సంఖ్యల మొత్తం ఎంత?", options: ["10", "15", "20", "25"], correct: 1 },
+        { q: "అతి చిన్న బేసి ప్రధాన సంఖ్య ఏది?", options: ["1", "2", "3", "5"], correct: 2 },
+        { q: "ఒక సంఖ్య 9 తో భాగించబడాలంటే ఉండాల్సిన నిబంధన?", options: ["చివరి అంకె 9 ఉండాలి", "అంకెల మొత్తం 9 తో భాగించబడాలి", "చివరి రెండు అంకెలు 9 ఉండాలి", "చివరి అంకె సున్నా ఉండాలి"], correct: 1 },
+        { q: "456 సంఖ్యలో '4' యొక్క ముఖ విలువ (Face Value) ఎంత?", options: ["400", "40", "4", "0"], correct: 2 },
+        { q: "క్రింది వాటిలో ఏది 'సరి ప్రధాన సంఖ్య'?", options: ["0", "2", "4", "6"], correct: 1 },
+        { q: "సున్నా (0) ఏ రకమైన సంఖ్య?", options: ["సహజ సంఖ్య", "పూర్ణాంకం (Whole Number)", "ప్రధాన సంఖ్య", "బేసి సంఖ్య"], correct: 1 },
+        { q: "1000 లో ఎన్ని వందలు ఉన్నాయి?", options: ["1", "10", "100", "1000"], correct: 1 },
+        { q: "అంకెల మొత్తం 3 తో భాగించబడితే, ఆ సంఖ్య దేనితో భాగించబడుతుంది?", options: ["2", "3", "5", "10"], correct: 1 },
+        { q: "1 నుండి 100 వరకు గల ప్రధాన సంఖ్యల సంఖ్య ఎంత?", options: ["15", "20", "25", "30"], correct: 2 },
+        { q: "క్రింది వాటిలో ఏది '5' తో భాగించబడదు?", options: ["100", "105", "107", "110"], correct: 2 },
+        { q: "10 మరియు 20 ల మధ్య గల ప్రధాన సంఖ్యలు ఏవి?", options: ["11, 13, 17, 19", "11, 15, 17, 19", "13, 17, 19", "11, 13, 19"], correct: 0 },
+        { q: "రెండు వరుస సంఖ్యల గ.సా.భా (HCF) ఎల్లప్పుడూ ఎంత?", options: ["0", "1", "2", "ఆ సంఖ్యల లబ్దం"], correct: 1 },
+        { q: "7 యొక్క మొదటి 5 గుణిజాల సగటు ఎంత?", options: ["7", "14", "21", "28"], correct: 2 },
+        { q: "క్రింది వాటిలో ఏది 'సంయుక్త సంఖ్య' (Composite Number) కాదు?", options: ["4", "6", "9", "11"], correct: 3 },
+        { q: "8888 సంఖ్యను 11 తో భాగిస్తే వచ్చే భాగఫలం ఎంత?", options: ["88", "808", "880", "8080"], correct: 1 },
+        { q: "సున్నా కి గల గుణకార విలోమం (Multiplicative Inverse) ఏది?", options: ["0", "1", "-1", "లేదు"], correct: 3 },
+        { q: "36 యొక్క కారణాంకాల (Factors) సంఖ్య ఎంత?", options: ["6", "9", "10", "12"], correct: 1 },
+        { q: "మొదటి 10 సహజ సంఖ్యలలో సరి సంఖ్యల శాతం ఎంత?", options: ["10%", "50%", "100%", "25%"], correct: 1 },
+        { q: "765 సంఖ్య 5 తో భాగించబడుతుందా?", options: ["అవును", "కాదు", "చెప్పలేము", "సగం మాత్రమే"], correct: 0 },
+        { q: "అతి చిన్న 4 అంకెల సంఖ్య ఏది?", options: ["1111", "1001", "1000", "9999"], correct: 2 },
+        { q: "ఒక సంఖ్య 4 తో భాగించబడాలంటే ఉండాల్సిన నిబంధన?", options: ["చివరి అంకె 4 ఉండాలి", "చివరి రెండు అంకెలు 4 తో భాగించబడాలి", "అంకెల మొత్తం 4 ఉండాలి", "సరి సంఖ్య అయి ఉండాలి"], correct: 1 },
+        { q: "క్రింది వాటిలో ఏ సంఖ్య 10 తో భాగించబడుతుంది?", options: ["125", "150", "155", "167"], correct: 1 },
+        { q: "0.5 ను భిన్న రూపంలో రాస్తే?", options: ["1/2", "1/5", "5/1", "1/10"], correct: 0 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>ప్రశ్న ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
